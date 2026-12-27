@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass zoom demo</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;700&display=swap");
+
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100vh; display: grid; background: #cfc8e6; color: #271a3d; font: 18px/1.45 "Gabarito", "Segoe UI", system-ui, sans-serif; }
+main { width: min(1180px, 100%); margin: auto; padding: 16px; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; }
+img { height: auto; }
+
+h1 { font-size: clamp(28px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 12px; }
+label { display: flex; justify-content: space-between; margin-top: 18px; font-weight: 600; }
+output { font-variant-numeric: tabular-nums; }
+input { width: 100%; height: 32px; accent-color: #b53816; cursor: pointer; }
+.use { margin-top: 18px; }
+pre { margin-top: 8px; padding: 14px 16px; border-radius: 8px; background: #271a3d; color: #f4efff; font: 15px/1.5 Consolas, Menlo, monospace; overflow-x: auto; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 18px; }
+.links a { min-height: 46px; display: flex; align-items: center; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.links .visit { padding: 0 20px; border-radius: 8px; background: #a93213; color: #fff; text-decoration: none; }
+.links .visit:hover { background: #8c270d; }
+.credit { font-size: 15px; margin-top: 6px; }
+:focus-visible { outline: 3px solid #271a3d; outline-offset: 3px; }
+
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <glass-zoom id="zoom" zoom="4" size="220">
+    <img id="photo" src="watch.svg" alt="Orange watch with a patterned dial" width="1200" height="1200">
+  </glass-zoom>
+
+  <div class="info">
+    <h1>There is a tiny message on this watch</h1>
+    <p>Move over the photo to find it. On a phone, tap the round button and drag.</p>
+
+    <label for="power">Zoom <output id="power-out"></output></label>
+    <input id="power" type="range" min="1.5" max="7" step="0.5" value="4">
+    <label for="width">Lens size <output id="width-out"></output></label>
+    <input id="width" type="range" min="120" max="320" step="10" value="220">
+
+    <p class="use">One custom element for a product photo in Shopify or WordPress:</p>
+    <pre tabindex="0"><code>&lt;glass-zoom zoom="4"&gt;
+  &lt;img src="photo.jpg" alt="..."&gt;
+&lt;/glass-zoom&gt;</code></pre>
+    <p class="links"><a class="visit" href="https://thecodude.com/" target="_blank" rel="noopener">Visit our site</a></p>
+    <p class="credit">Demo product. Built by Shoron at Thecodude.</p>
+  </div>
+</main>
+<script type="module" src="../glass-zoom.js"></script>
+<script>
+const zoom = document.getElementById("zoom");
+for (const [id, name, show] of [["power", "zoom", (v) => v + "x"], ["width", "size", (v) => v + " px"]]) {
+  const input = document.getElementById(id), out = document.getElementById(id + "-out");
+  const use = () => { zoom.setAttribute(name, input.value); out.textContent = show(input.value); };
+  input.addEventListener("input", use);
+  use();
+}
+</script>
+</body>
+</html>
