@@ -1,0 +1,9 @@
+{
+  "name": "glass-zoom",
+  "version": "1.0.0",
+  "description": "A glass lens for product photos. One custom element, no dependencies.",
+  "type": "module",
+  "main": "glass-zoom.js",
+  "scripts": { "test": "node --test" },
+  "private": true
+}
