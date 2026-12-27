@@ -1,0 +1,18 @@
+{% comment %}
+  Glass zoom for one product photo.
+
+  Use in a product section:
+  {% raw %}{% render 'glass-zoom', image: product.featured_image, zoom: 2.5, size: 200 %}{% endraw %}
+
+  Needs glass-zoom.js in the theme's assets folder.
+{% endcomment %}
+{% if image != blank %}
+  <glass-zoom
+    src="{{ image | image_url: width: 2400 }}"
+    zoom="{{ zoom | default: 2.5 }}"
+    size="{{ size | default: 200 }}"
+  >
+    {{ image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 750px) 50vw, 100vw' }}
+  </glass-zoom>
+  <script type="module" src="{{ 'glass-zoom.js' | asset_url }}"></script>
+{% endif %}
